@@ -49,7 +49,7 @@ title: Arm the Reichsbanner
 subtitle: Give futuristic weapons to the Reichsbanner
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
-on-arrival: rb_militancy += 0.15; spd_militancy += 0.10; radicalization += 3;
+on-arrival: rb_militancy += 0.15; spd_militancy += 0.10; radicalization += 3; advisor_action_timer = 1;
 
 We have secretly armed some of the Reichsbanner with weapons from the <span style="color: #0fc5ff;">22nd century</span> and armed some others with more contemporary weapons to divert suspicion. This has lead to a sharp radicalization of the Reichsbanner.
 
