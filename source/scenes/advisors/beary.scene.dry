@@ -40,7 +40,7 @@ title: Print Money
 subtitle: Provide disscretionary funds for party operations and potentially the government budget
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if spd_in_government = 0 : The <span style="color: #c00000;">SPD</span> is not currently in government, so we can only use these funds for intra-party operations ?] 
-on-arrival: advisor_action_timer = 1; resources += 2; budget += 2 if spd_in_government = 1
+on-arrival: advisor_action_timer = 1; resources += 3; budget += 2 if spd_in_government = 1
 
 Highly advanced counterfit Reichmarks have been funneled straight into the party coffers, some are uneasy at the prospect of illegal counterfitting, but money is a tool of bourgeoise oppression anyway. [? if spd_in_government = 1: Beary's even managed to inject some money into the government budget and obfuscate it from the bourgeoise parties! ?] 
 
