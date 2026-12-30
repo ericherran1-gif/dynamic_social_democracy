@@ -14,6 +14,7 @@ Beary is a strange anthropormophic bear who claims he is a <span style="color: #
 - @money
 - @weapons
 - @faction_support
+- @clear_cards
 - @root: Return to main
 
 @modern_propaganda
@@ -93,3 +94,18 @@ on-arrival: neorevisionist_dissent -= 20; neorevisionist_strength += 15; nazi_ur
 
 Beary rallies the party toward a Neorevisionist platform. The Reichsbanner sees a flood of young and radical members ready to defend the republic against the <span style="color: #7A3C00;">Nazis.</span> [? if peoples_party = 1: Every German, regardless of class, has rallied around the <span style="color: #c00000;">**SPD.**</span> Except the capitalists of course.
 
+@clear_cards
+title: Clear Agenda
+subtitle: Clear cards from your hand
+choose-if: advisor_action_timer <=0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: {!
+Q.advisor_action_timer = 1;
+if (Q.difficulty >= 0) {
+    window.dendryUI.dendryEngine.state.currentHands['main'] = [];
+} else {
+    window.dendryUI.dendryEngine.state.currentHands['main.main_easy'] = [];
+}
+!}
+
+Your hand has been cleared
