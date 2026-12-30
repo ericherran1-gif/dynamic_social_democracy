@@ -13,6 +13,7 @@ Beary is a strange anthropormophic bear who claims he is a <span style="color: #
 - @hindsight
 - @money
 - @weapons
+- @faction_support
 - @root: Return to main
 
 @modern_propaganda
@@ -31,16 +32,16 @@ choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 on-arrival: advisor_action_timer = 1; left_dissent -= 15; labor_dissent -= 15; center_dissent -= 15; reformist_dissent -= 15; neorevisionist_dissent -= 15; nazi_urgency += 5;
 
-Beary has told us about the upcoming economic crash and how the <span style="color: #7A3C00;">Nazis</span> overun <span style="color: #001489;">Europe.</span>. Inter-Party tension cools as we're reminded of the grim future. [? if black_thursday_seen = 1: The crisis happened just as Beary predicted! Many in the party are shocked by this but we have far more pressing issues to worry about... ?]
+Beary has told us about the upcoming economic crash and how the <span style="color: #7A3C00;">Nazis</span> overun <span style="color: #001489;">Europe.</span>. Inter-Party tension cools as we're reminded of the grim future. [? if black_thursday_seen = 1: The crisis is here! We must band together to smother <span style="color: #7A3C00;">Nazism</span> in it's crib! ?]
 
 @money
 title: Print Money
-subtitle: Provide disscretionary funds for the government budget
-choose-if: advisor_action_timer <= 0 and spd_in_government = 1
-unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if spd_in_government = 0 : The <span style="color: #c00000;">SPD</span> is not currently in government. ?] 
-on-arrival: advisor_action_timer = 1; budget += 2;
+subtitle: Provide disscretionary funds for party operations and potentially the government budget
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if spd_in_government = 0 : The <span style="color: #c00000;">SPD</span> is not currently in government, so we can only use these funds for intra-party operations ?] 
+on-arrival: advisor_action_timer = 1; resources += 2; if spd_in_government = 1 budget += 2
 
-Through a mysterious source we have gained more money to spend in government, the bourgeois parties and even some of our own party members are wary of the sudden influx of funds but the money will be very helpful.
+Highly advanced counterfit Reichmarks have been funneled straight into the party coffers, some are uneasy at the prospect of illegal counterfitting, but money is a tool of bourgeoise oppression anyway. [? if spd_in_government = 1: Beary's even managed to inject some money into the government budget and obfuscate it from the bourgeoise parties! ?] 
 
 @weapons
 title: Arm the Reichsbanner
@@ -49,5 +50,46 @@ choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 on-arrival: rb_militancy += 0.15; spd_militancy += 0.10; radicalization += 3;
 
-We have secretly armed some of the Reichsbanner with weapons from the <span style="color: #0fc5ff;">21st century</span> and armed some others with more contemporary weapons to divert suspicion. The bourgeois, however, are still insenced by our militarization, leading to a radicalization of our members.
+We have secretly armed some of the Reichsbanner with weapons from the <span style="color: #0fc5ff;">22nd century</span> and armed some others with more contemporary weapons to divert suspicion. This has lead to a sharp radicalization of the Reichsbanner.
+
+@faction_support
+title: Tip the scales
+subtitle: Being from the distant future, Beary has a great deal of influence over the ideological direction of our party.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 1
+
+Which faction should Beary support?
+
+- @support_left: Left
+- @support_center: Center
+- @support_labor: Labor
+- @support_reform: Reformists
+- @support_neorev: Neorevisionists
+
+@support_left
+on-arrival: left_dissent -= 20; left_strength += 15; kpd_relation += 10; communist_coalition += 1; nationalization_support += 1;
+
+Beary throws his weight behind the Left faction and introduces a more radical energy to the party. This also helps improve our relations with the <span style="color: #700000;">**KPD**</span> who welcome our leftward shift.
+
+@support_center
+on-arrival: center_dissent -= 20; center_strength += 15; left_dissent -= 10; labor_dissent -= 10; reformist_dissent -= 10; neorevisionist_dissent -= 10; 
+
+Beary puts his weight behind the moderate Center faction of the party. The shit towards orthodox <span style="color: #9B0000;">Marxism</span> helps to pacify dissent from the other factions of the party.
+
+@support_labor
+on-arrival: labor_dissent -= 20; labor_strength += 15; wtb_support += 3; workers_support += 6*(1-dissent); new_middle_spd += 6*(1-dissent) if new_middle_conscious = 1; rural_spd += 6*(1-dissent) if rural_conscious = 1
+
+Beary supports the Labor faction and introduces the idea of keynesian economics to our party, which some of our members have taken great interest in. This also improves our popularity with the various trade unions and workers of Germany. [? if new_middle_conscious = 1: This includes the middle class workers of the rapidy growing AfA-bund. ?] [? if rural_conscious = 1: More agricultural workers are also joining the DLV - the German Agricultural Workers' Union. ?]
+
+@support_reform
+on-arrival: reformist_dissent -= 20; reformist_strength += 15; democratization += 1; z_relation += 10; dvp_relation += 10; ddp_relation += 10; lvp_relation += 10;  dvp_left += 2; ddp_left += 1.5; ddp_cohesion += 1.5; lvp_left += 2; peoples_party_support += 2
+
+Beary endorses a reformist platform. The pro-democracy parties of the Weimar Republic are happy to see our rightward shift, and have even shifted towards the left themselves! Some members are even talking about making the <span style="color: #c00000;">**SPD.**</span> a people's party, Beary's influence is certainly making the idea much more popular within the party.
+
+@support_neorev
+view-if: neorevisionism
+on-arrival: neorevisionist_dissent -= 20; neorevisionist_strength += 15; nazi_urgency += 1; rb_strength += 650; rb_militancy += 0.20; spd_militancy += 0.15; workers_spd += 8*(1-dissent); unemployed_spd += 8*(1-dissent); workers_spd += 8; rural_spd += 10; new_middle_spd += 10; old_middle_spd += 8; catholics_spd += 8 if peoples_party = 1
+
+Beary rallies the party toward a Neorevisionist platform. The Reichsbanner sees a flood of young and radical members ready to defend the republic against the <span style="color: #7A3C00;">Nazis.</span> [? if peoples_party = 1: Every German, regardless of class, has rallied around the <span style="color: #c00000;">**SPD.**</span> Except the capitalists of course.
 
